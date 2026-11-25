@@ -1,38 +1,67 @@
-# I FUSCO · Barbershop
+# Barberia Ifusco — versione grafica e listino aggiornati
 
-Sito di prenotazione in HTML, CSS e JavaScript puro. Supabase come database, OneSignal per le notifiche push. Nessun build: si pubblica su GitHub Pages così com'è.
+Questa versione parte dal progetto **Tranne il Lunedì** e mantiene la struttura funzionale esistente: prenotazioni, profili, agenda amministratore, gestionale, notifiche, ferie/chiusure, blocchi orari, aperture straordinarie e PWA.
 
-## File
-- `index.html` struttura · `style.css` grafica · `app.js` logica
-- `supabase.js` configurazione (chiavi pubbliche, orari, slot, giorni, fasce)
-- `onesignal.js` notifiche push · `OneSignalSDKWorker.js` service worker (deve stare nella root)
-- `supabase/schema.sql` tabelle, regole di sicurezza (RLS) e controlli anti-sovrapposizione
-- `supabase/functions/notify/index.ts` invia le push (la chiave OneSignal resta lì, non nel sito)
+## Modifiche incluse
+- Nuovo marchio **Barberia Ifusco**, ricavato dal logo presente nel listino PDF.
+- Nuova palette nero/marrone caldo e oro, font Oswald + Playfair Display.
+- Menu riorganizzato in tre sezioni: Taglio & Capelli, Barba & Cura, Servizi Tecnici.
+- Listino aggiornato con i prezzi del PDF.
+- Aggiunta l'opzione extra “Trattamento specifico” (+5 €) selezionabile in aggiunta al servizio.
+- Aggiornati i prezzi lato database per prenotazioni online e inserimenti manuali.
+- Aggiornate icone PWA, manifest e cache del service worker.
 
-## Messa online in 6 passi
-1. **Supabase**: crea un progetto, apri SQL Editor, incolla ed esegui `supabase/schema.sql`.
-2. **Authentication > Providers > Email**: disattiva *Confirm email* (il login usa telefono + PIN, l'email interna è costruita dal telefono).
-3. **supabase.js**: inserisci `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `ONESIGNAL_APP_ID`.
-4. **OneSignal**: crea l'app Web, imposta l'URL del sito. Poi pubblica la funzione:
-   `supabase functions deploy notify` e
-   `supabase secrets set ONESIGNAL_APP_ID=... ONESIGNAL_REST_API_KEY=...`
-5. **Carica la cartella su GitHub** e attiva Pages. Dal sito registrati con il tuo telefono, poi in SQL Editor:
-   `update profiles set ruolo = 'admin' where telefono = '3331234567';`
-6. Il logo è `assets/logo-white.png` (bianco su trasparente, ricavato dal tuo originale `logo-originale.jpg`); sostituiscilo mantenendo lo stesso nome. Cambia indirizzo, telefono e social in `index.html`.
+## Listino applicato
+| Categoria | Servizio | Prezzo |
+|---|---|---:|
+| Taglio & capelli | Shampoo + Taglio | 18 € |
+| | Shampoo + Taglio + Barba | 23 € |
+| | Taglio | 15 € |
+| | Taglio Baby (0–10) | 10 € |
+| | Shampoo | 8 € |
+| Barba & cura | Barba | 7 € |
+| | Barba / Panno | 10 € |
+| | Barba / Vapozono | 12 € |
+| | Barba / Deluxe | 15 € |
+| Servizi tecnici | Colore | 15 € |
+| | Colore barba | 6 € |
+| | Trattamento specifico (extra) | +5 € |
 
-## Come funziona
-- **Slot**: 30 minuti, due fasce parallele (due collaboratori), da martedì a sabato. Gli orari sono la lista `SLOTS` in `supabase.js`.
-- **Servizi**: tabella `services` (nome, descrizione, prezzo, durata, attivo). Modificala dal Table Editor di Supabase: il sito si aggiorna da solo. La durata occupa più slot consecutivi (orario continuato 09:00–20:30, nessuna pausa).
-- **Sovrapposizioni**: bloccate sia dal sito sia da un trigger nel database, quindi due clienti non possono prenotare lo stesso orario nemmeno premendo insieme.
-- **Slot passati**: uno slot è non disponibile appena l'ora locale lo supera (17:01 → 17:00 no, 17:30 sì).
-- **Admin**: Agenda con le due fasce, creazione/modifica/annullamento/spostamento, "Blocca questo slot", "Sblocca fascia" e incassi previsti (giorno, settimana, mese). I clienti non vedono l'Agenda e le regole RLS impediscono comunque l'accesso ai dati.
-- **Notifiche**: nuova prenotazione e annullamento arrivano agli admin; modifiche e annullamenti fatti dall'admin arrivano al cliente.
+Il trattamento specifico viene aggiunto al prezzo del servizio selezionato. Può anche essere prenotato da solo come voce da 5 €.
 
-## Note
-- Il PIN è 4–6 cifre; internamente viene allungato con `PIN_SUFFIX` per rispettare i 6 caratteri minimi di Supabase.
-- Per "recuperare PIN" l'admin può reimpostarlo dalla dashboard Supabase (Authentication > Users).
+## Pubblicazione su GitHub
+1. Estrai lo ZIP.
+2. Carica **tutto il contenuto** della cartella `Tranne-Il-Lunedi-main` nella radice del repository GitHub, sostituendo i file precedenti.
+3. Mantieni la struttura `assets/`, `onesignal/` e `supabase/functions/`.
+4. Attendi il deploy del sito.
+5. Su iPhone/iPad rimuovi la vecchia PWA dalla schermata Home e riapri il sito; se necessario cancella i dati del sito per forzare il nuovo logo e la nuova cache.
 
-## Se i tasti non funzionano
-- **Prenota / Accedi / Agenda restano "spenti"** finché `supabase.js` ha i valori di esempio: finché Supabase non è collegato il sito mostra i servizi di esempio e non salva nulla.
-- **Agenda non compare**: il tuo utente deve avere `ruolo = 'admin'` (comando SQL al passo 5) e devi uscire e rientrare.
-- **Notifiche non arrivano**: servono HTTPS, la funzione `notify` pubblicata e l'App ID OneSignal giusto.
+## Aggiornamento Supabase
+### Database già aggiornato alla versione V35
+Esegui nel Supabase SQL Editor **solo**:
+- `supabase-v40-listino-barberia-ifusco.sql`
+
+### Nuova installazione da zero
+Esegui i file SQL inclusi nell'ordine seguente:
+1. `supabase-v4.sql`
+2. `supabase-v6-accesso.sql`
+3. `supabase-v9-finale-pin.sql`
+4. `supabase-v11-admin-profile.sql`
+5. `supabase-v13-ferie-blocchi.sql`
+6. `supabase-v16-prenotazioni-manuali.sql`
+7. `supabase-v26-notifiche.sql`
+8. `supabase-v27-backend-notifiche.sql`
+9. `supabase-v29-caselle-aggiusta-vari.sql`
+10. `supabase-v31-slot-singoli.sql`
+11. `supabase-v33-gestionale.sql`
+12. `supabase-v34-numeri-bloccati.sql`
+13. `supabase-v34-v35-completo.sql`
+14. `supabase-v35-aperture-straordinarie.sql`
+15. `supabase-v40-listino-barberia-ifusco.sql`
+
+Non eseguire nuovamente le migrazioni storiche su un database già operativo: usa la sola V40.
+
+## Nota importante sulle funzioni Supabase preesistenti
+Nel progetto originale alcune funzioni chiamate dall'app non sono incluse nei file SQL presenti nello ZIP: `change_booking_time`, `get_day_cut_availability` e `get_my_bookings`. Sono dipendenze già attese dall'applicazione/database precedente e questa consegna non le elimina né ne inventa una nuova implementazione. Prima di una nuova installazione da zero, verifica che queste funzioni siano già presenti nel progetto Supabase o recupera le rispettive migrazioni dal repository/database precedente.
+
+La configurazione Supabase esistente è stata mantenuta. Le credenziali/chiavi e le impostazioni OneSignal continuano a essere quelle già presenti nel progetto originale.
