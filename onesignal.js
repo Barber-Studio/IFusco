@@ -11,8 +11,8 @@ window.tranneOneSignalReadyPromise = new Promise((resolve) => {
 });
 
 const ONESIGNAL_APP_ID = '09a08279-bea2-478d-9140-4e67fd21df2b';
-// Il percorso è relativo alla pagina GitHub Pages, già dentro /Tranne-Il-Lunedi/.
-// Non ripetere 'Tranne-Il-Lunedi', altrimenti il browser cerca una cartella duplicata.
+// Il percorso è relativo alla pagina GitHub Pages, già dentro /IFusco/.
+// Non ripetere 'IFusco', altrimenti il browser cerca una cartella duplicata.
 const ONESIGNAL_WORKER_PATH = 'onesignal/OneSignalSDKWorker.js';
 const ONESIGNAL_WORKER_SCOPE = '/IFusco/onesignal/';
 
@@ -62,7 +62,8 @@ window.OneSignalDeferred.push(async function (OneSignal) {
 
     await OneSignal.init({
       appId: ONESIGNAL_APP_ID,
-      serviceWorkerPath: ONESIGNAL_WORKER_PATH,
+      // Percorso dalla radice del dominio (GitHub Pages: nome repo incluso), senza slash iniziale.
+      serviceWorkerPath: 'IFusco/onesignal/OneSignalSDKWorker.js',
       serviceWorkerParam: { scope: ONESIGNAL_WORKER_SCOPE },
       autoResubscribe: true,
       notifyButton: { enable: false },
