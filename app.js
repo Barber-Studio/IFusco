@@ -2231,7 +2231,7 @@ sendBroadcastBtn?.addEventListener('click', async () => {
         access_token: customerToken(),
         title,
         message,
-        url: 'https://tranneillunedi.github.io/Tranne-Il-Lunedi/'
+        url: 'https://barber-studio.github.io/IFusco/'
       })
     });
     const result = await response.json().catch(() => ({}));
