@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PROJECT_REF="ptsltidnlbnzlyvdtnbo"
-APP_ID="6547826d-804c-4a15-aa8b-3b6627ec28c2"
+APP_ID="09a08279-bea2-478d-9140-4e67fd21df2b"
 
 command -v supabase >/dev/null 2>&1 || {
   echo "Errore: installa prima Supabase CLI." >&2
