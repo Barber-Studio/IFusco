@@ -8,7 +8,7 @@ const corsHeaders = {
 
 const APP_ID = Deno.env.get("ONESIGNAL_APP_ID") ?? "";
 const API_KEY = Deno.env.get("ONESIGNAL_REST_API_KEY") ?? "";
-const SITE_URL = "https://tranneillunedi.github.io/Tranne-Il-Lunedi/";
+const SITE_URL = "https://barber-studio.github.io/IFusco/";
 
 type Job = {
   id: number;
