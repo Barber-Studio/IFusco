@@ -1,11 +1,11 @@
-const CACHE_NAME = 'barberia-ifusco-v42-logo';
+const CACHE_NAME = 'barberia-ifusco-v43-logo';
 const APP_FILES = [
   './',
   './index.html',
-  './style.css?v=42',
-  './app.js?v=42',
+  './style.css?v=43',
+  './app.js?v=43',
   './supabase-config.js',
-  './onesignal.js?v=42',
+  './onesignal.js?v=43',
   './manifest.json',
   './assets/ifusco-logo.png',
   './assets/ifusco-icon-192.png',

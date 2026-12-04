@@ -1665,3 +1665,8 @@ body {
 .login-logo { width: min(240px, 70vw); height: auto; aspect-ratio: 2 / 1; border-radius: 0; object-fit: contain; }
 .login-overlay .login-logo { width: min(220px, 64vw); height: auto; }
 .install-guide-logo { object-fit: cover; }
+
+/* V43 — logo inline (SVG dentro index.html) */
+.splash-screen .splash-logo { width: min(380px, 84vw); height: auto; aspect-ratio: 2 / 1; display: block; filter: drop-shadow(0 0 28px rgba(211,176,120,.28)); animation: splashLogoV41 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.logo { display: block; }
+.login-logo, .login-overlay .login-logo { display: block; margin: 0 auto 6px; width: min(220px, 64vw); height: auto; aspect-ratio: 2 / 1; border-radius: 0; }
