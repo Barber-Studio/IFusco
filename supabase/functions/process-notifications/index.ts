@@ -105,21 +105,23 @@ Deno.serve(async (req) => {
           sent_at: new Date().toISOString(),
           provider_message_id: result.id ?? null,
           last_error: null,
-          locked_at: null,
-          updated_at: new Date().toISOString(),
+          claimed_at: null,
+          attempts: Number(job.attempts ?? 0) + 1,
         }).eq("id", job.id);
         if (updateError) throw updateError;
         sent++;
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        const terminal = Number(job.attempts ?? 1) >= 5;
-        await supabase.from("notification_jobs").update({
+        const attempts = Number(job.attempts ?? 0) + 1;
+        const terminal = attempts >= 5;
+        const { error: failUpdateError } = await supabase.from("notification_jobs").update({
           status: terminal ? "failed" : "pending",
           last_error: message.slice(0, 1000),
-          locked_at: null,
-          scheduled_for: terminal ? undefined : new Date(Date.now() + 60_000).toISOString(),
-          updated_at: new Date().toISOString(),
+          claimed_at: null,
+          attempts,
+          ...(terminal ? {} : { scheduled_for: new Date(Date.now() + 60_000).toISOString() }),
         }).eq("id", job.id);
+        if (failUpdateError) console.error(failUpdateError.message);
         errors.push({ id: job.id, error: message });
         failed++;
       }
