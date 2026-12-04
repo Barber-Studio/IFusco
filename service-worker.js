@@ -1,4 +1,4 @@
-const CACHE_NAME = 'barberia-ifusco-v43-logo';
+const CACHE_NAME = 'barberia-ifusco-v44-icona';
 const APP_FILES = [
   './',
   './index.html',
@@ -7,10 +7,9 @@ const APP_FILES = [
   './supabase-config.js',
   './onesignal.js?v=43',
   './manifest.json',
-  './assets/ifusco-logo.png',
-  './assets/ifusco-icon-192.png',
-  './assets/ifusco-icon-512.png',
-  './assets/ifusco-apple-icon.png'
+  './ifusco-icon-192.png',
+  './ifusco-icon-512.png',
+  './ifusco-apple-icon.png'
 ];
 
 self.addEventListener('install', event => {
