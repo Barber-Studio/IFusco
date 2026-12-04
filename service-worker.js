@@ -1,13 +1,13 @@
-const CACHE_NAME = 'barberia-ifusco-v40-listino';
+const CACHE_NAME = 'barberia-ifusco-v41-logo';
 const APP_FILES = [
   './',
   './index.html',
-  './style.css?v=40',
-  './app.js?v=40',
+  './style.css?v=41',
+  './app.js?v=41',
   './supabase-config.js',
-  './onesignal.js?v=40',
+  './onesignal.js?v=41',
   './manifest.json',
-  './assets/logo.png',
+  './assets/logo.png?v=41',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png'
